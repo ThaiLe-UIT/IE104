@@ -2,6 +2,10 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
+    <script>
+        // Mở "/frontend" (thiếu "/" cuối) làm hỏng đường dẫn tương đối css/, js/ nên chuyển sang "/frontend/"
+        if (!/\/$|\.html$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search);
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ForestMap - Nơi tài năng tìm thấy khu rừng của mình</title>
     <link rel="icon" href="assets/imgs/logo-forestMap.png" type="image/png">
