@@ -7,6 +7,11 @@
     text-decoration: none;
 }
 
+/* Bootstrap reboot ghi đè margin/size của h*, p, ul, a: trả lại thiết kế gốc */
+h1, h2, h3, h4, h5, h6, p, ul, ol { margin: 0; padding: 0; }
+h1, h2, h3, h4, h5, h6 { font-size: 16px; font-weight: 700; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+
 :root {
     --primary-color: #003604;
     --secondary-color: #40f96e;
@@ -74,7 +79,7 @@ main {
     min-height: calc(100vh - 150px);
 }
 
-.container {
+.fm-container {
     width: 450px;
     display: flex;
     flex-direction: column;
@@ -87,11 +92,11 @@ main {
     border: 2px solid rgba(255, 255, 255, .2)
 }
 
-.container form {
+.fm-container form {
     width: 85%;
 }
 
-.container h1 {
+.fm-container h1 {
     text-align: center;
     font-size: clamp(1.2rem, 4vw, 3rem);
     margin-top: 1rem;
@@ -100,7 +105,7 @@ main {
     text-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
 }
 
-.container .form input {
+.fm-container .form input {
     border-radius: 15px;
     border: 1px solid var(--background-color);
     background-color: transparent;
@@ -111,13 +116,13 @@ main {
     min-height: 44px;
 }
 
-.container .form input::placeholder {
+.fm-container .form input::placeholder {
     color: rgba(255, 255, 255, .9);;
     padding-left: 5px;
     font-size: clamp(.8rem, 2vw, 1.2rem);
 }
 
-.container .form input:focus {
+.fm-container .form input:focus {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     border-color: var(--primary-color);
 }
@@ -183,7 +188,7 @@ main {
     text-decoration: underline;
 }
 
-.container button {
+.fm-container button {
     width: 100%;
     border-radius: 25px;
     border: 2px solid rgba(255, 255, 255, .5);
@@ -196,7 +201,7 @@ main {
     color: rgba(255, 255, 255, .9);;
 }
 
-.container button:hover {
+.fm-container button:hover {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
     color: var(--primary-color);
     background-color: rgba(255, 255, 255, .5);
@@ -325,23 +330,23 @@ footer {
 
 /* ================= REGISTER PAGE ================= */
 
-.container form {
+.fm-container form {
     padding: 0.5rem 0;
 }
 
-.container h1 {
+.fm-container h1 {
     margin-bottom: 1.5rem;
 }
 
-.container .form {
+.fm-container .form {
     margin-bottom: 1.2rem;
 }
 
-.container button {
+.fm-container button {
     margin-top: 1.5rem;
 }
 
-.container .fa-envelope {
+.fm-container .fa-envelope {
     margin-right: 0.55rem;
 }
 
@@ -390,7 +395,7 @@ footer {
 }
 
 @media (max-width: 1024px) {
-    .container {
+    .fm-container {
         width: 45%;
     }
 }
@@ -409,7 +414,7 @@ footer {
 }
 
 @media (max-width: 640px) {
-    .container {
+    .fm-container {
         width: 80%;
     }
 }
@@ -427,4 +432,47 @@ footer {
         width: 100%;
         padding-left: 1.5rem;
     }
+}
+/* ================= REGISTER: chọn vai trò ================= */
+
+.role-switch {
+    display: flex;
+    gap: .5rem;
+    margin-bottom: .5rem;
+}
+
+.role-switch input {
+    display: none;
+}
+
+.role-switch label {
+    flex: 1;
+    text-align: center;
+    padding: .5rem;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, .6);
+    color: rgba(255, 255, 255, .9);
+    cursor: pointer;
+    transition: .3s;
+}
+
+.role-switch input:checked + label {
+    background: #16a34a;
+    border-color: #16a34a;
+    font-weight: 600;
+}
+
+/* Thông báo lỗi / thành công trên form auth */
+.auth-alert {
+    width: 100%;
+    padding: .5rem .8rem;
+    border-radius: 12px;
+    margin-bottom: .5rem;
+    font-size: .9rem;
+    background: rgba(220, 38, 38, .85);
+    color: #fff;
+}
+
+.auth-alert.success {
+    background: rgba(22, 163, 74, .85);
 }

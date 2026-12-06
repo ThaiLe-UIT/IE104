@@ -1,91 +1,104 @@
-const navbarToggle = document.querySelector('.navbar-toggle');
-const navbarMenu = document.querySelector('.navbar-menu');
-const navbarBtn = document.querySelector('.navbar-btn');
-const locationBtn = document.querySelector(".selected-location");
-const locationDropdown = document.querySelector(".location-dropdown");
-const locationText = document.querySelector(".selected-location span");
-const locationCheckboxes =
-    document.querySelectorAll(".location-dropdown input");
-const ctx = document.getElementById("jobGrowth");
-const cty = document.getElementById("jobDemand");
+$(function () {
+    const currentPage = location.pathname.split('/').pop() || 'index.html';
 
-navbarToggle.addEventListener('click', () => {
-    navbarToggle.classList.toggle('active');
-    navbarMenu.classList.toggle('active');
-    navbarBtn.classList.toggle('active');
-});
-
-locationBtn.addEventListener("click", () => {
-    locationDropdown.classList.toggle("active");
-});
-
-locationCheckboxes.forEach(box => {
-    box.addEventListener("change", () => {
-
-        const selected = [...locationCheckboxes]
-            .filter(item => item.checked)
-            .map(item => item.value);
-
-        locationText.textContent =
-            selected.length === 0
-                ? "Locations" : selected.length === 1
-                    ? selected[0]
-                    : `${selected[0]} +${selected.length - 1}`;
+    // Nạp header/footer/sidebar dùng chung (chỉ chạy qua http, không chạy với file://)
+    $('[data-include]').each(function () {
+        const $box = $(this);
+        $box.load($box.data('include'), function () {
+            $box.find('a[href="' + currentPage + '"]').addClass('active');
+            const section = $('body').data('section');
+            if (section) $box.find('.navbar-menu a[data-section="' + section + '"]').addClass('active');
+            $box.children().unwrap(); // bỏ div bọc để header sticky hoạt động
+        });
     });
-});
 
-new Chart(ctx, {
-    type: "line",
+    // Menu mobile (dùng delegate vì header có thể được nạp sau)
+    $(document).on('click', '.navbar-toggle', function () {
+        $(this).toggleClass('active');
+        $('.navbar-menu, .navbar-btn').toggleClass('active');
+    });
 
-    data: {
-        labels: [
-            "03/10",
-            "09/10",
-            "15/10",
-            "21/10",
-            "27/10",
-            "02/11"
-        ],
-        datasets: [{
-            label: "Job Opportunities",
-            data: [48000,46000,47000,43500,44800,42000],
-            borderColor: "#00ff66",
-            backgroundColor: "#00ff66",
-            tension: 0.4
-        }]
+    // Dropdown chọn địa điểm ở ô tìm kiếm
+    $(document).on('click', '.selected-location', function () {
+        $('.location-dropdown').toggleClass('active');
+    });
+
+    $(document).on('change', '.location-dropdown input', function () {
+        const selected = $('.location-dropdown input:checked').map(function () {
+            return $(this).parent().text().trim();
+        }).get();
+
+        $('.selected-location span').text(
+            selected.length === 0 ? 'Địa điểm'
+                : selected.length === 1 ? selected[0]
+                    : selected[0] + ' +' + (selected.length - 1)
+        );
+    });
+
+    // Hiện/ẩn mật khẩu
+    $(document).on('click', '.password-toggle', function () {
+        const $input = $(this).siblings('input');
+        $input.attr('type', $input.attr('type') === 'password' ? 'text' : 'password');
+        $(this).toggleClass('fa-eye fa-eye-slash active');
+    });
+
+    // Đăng ký: chọn "Nhà tuyển dụng" thì hiện ô tên công ty
+    function toggleCompanyField() {
+        const isRecruiter = $('input[name="role"]:checked').val() === 'recruiter';
+        $('#companyField').toggle(isRecruiter).find('input').prop('required', isRecruiter);
+    }
+    if (location.hash === '#recruiter') $('#roleRecruiter').prop('checked', true);
+    $('input[name="role"]').on('change', toggleCompanyField);
+    toggleCompanyField();
+
+    // Xác nhận trước khi xoá / đổi trạng thái
+    function askConfirm(e) {
+        if (!confirm($(this).data('confirm'))) e.preventDefault();
+    }
+    $(document).on('click', 'a[data-confirm], button[data-confirm]', askConfirm);
+    $(document).on('submit', 'form[data-confirm]', askConfirm);
+
+    // Đổi trạng thái hồ sơ: chọn xong là gửi form
+    $(document).on('change', '.fm-auto-submit', function () {
+        $(this).closest('form').trigger('submit');
+    });
+
+    // Xem trước ảnh khi chọn file (avatar, logo)
+    $(document).on('change', 'input[type="file"][data-preview]', function () {
+        const file = this.files[0];
+        if (file) $($(this).data('preview')).attr('src', URL.createObjectURL(file));
+    });
+
+    // Form CV: thêm/xoá khối học vấn, kinh nghiệm, dự án
+    $(document).on('click', '[data-repeat-add]', function () {
+        const $list = $($(this).data('repeat-add'));
+        const index = Date.now();
+        const html = $($list.data('template')).html().replace(/__INDEX__/g, index);
+        $list.append(html);
+    });
+
+    $(document).on('click', '.fm-remove', function () {
+        $(this).closest('.fm-repeat-item').remove();
+    });
+
+    // Thông báo: bấm vào thì đánh dấu đã đọc
+    $(document).on('click', '.fm-notif-item.unread', function () {
+        $(this).removeClass('unread');
+        const $badge = $('.fm-badge');
+        const count = parseInt($badge.text(), 10) - 1;
+        $badge.text(count > 0 ? count : '');
+        const url = $(this).data('read-url');
+        if (url) $.post(url, { _token: $('meta[name="csrf-token"]').attr('content') });
+    });
+
+    $(document).on('click', '.fm-print', function () {
+        window.print();
+    });
+
+    // Biểu đồ trang chủ / dashboard
+    if (window.Chart) {
+        $('canvas[data-chart]').each(function () {
+            new Chart(this, $(this).data('chart'));
+        });
     }
 });
-
-new Chart(cty, {
-        type: "bar",
-
-        data: {
-            labels: [
-                "Sales",
-                "Admin",
-                "Customer Service",
-                "Marketing",
-                "Consulting"
-            ],
-
-            datasets: [{
-                label: "Hiring demand by industry",
-                data: [
-                    10800,
-                    7000,
-                    5900,
-                    5700,
-                    5100
-                ],
-
-                backgroundColor: [
-                    "#00ff66",
-                    "#3399ff",
-                    "#ff9900",
-                    "#00ffff",
-                    "#66cc33"
-                ]
-            }]
-        }
-    }
-);

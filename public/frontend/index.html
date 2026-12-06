@@ -1,317 +1,289 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ForestMap - Where Talent Finds Its Forest</title>
+    <title>ForestMap - Nơi tài năng tìm thấy khu rừng của mình</title>
     <link rel="icon" href="assets/imgs/logo-forestMap.png" type="image/png">
-    <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
     <header class="header">
-        <nav class="container nav-container">
-            <a href="#" class="logo">Forest<span>MAP</span></a>
+        <nav class="fm-container nav-container">
+            <a href="index.html" class="logo">Forest<span>MAP</span></a>
 
-            <button class="navbar-toggle" aria-label="Toggle Menu">
+            <button class="navbar-toggle" aria-label="Mở menu">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
             </button>
             <ul class="navbar-menu">
-                <li><a href="#" class="active">Home</a></li>
-                <li><a href="#">Jobs</a></li>
-                <li><a href="#">Companies</a></li>
-                <li><a href="#">Contact</a></li>
+                <li><a href="index.html" class="active">Trang chủ</a></li>
+                <li><a href="pages/jobs.html">Việc làm</a></li>
+                <li><a href="pages/companies.html">Công ty</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
             </ul>
 
             <div class="navbar-btn">
-                <a href="pages/login.html" class="btn btn-outline">Login</a>
-                <a href="pages/job-post.html" class="btn btn-primary">Post Job</a>
+                <a href="pages/login.html" class="fm-btn fm-btn-outline">Đăng nhập</a>
+                <a href="pages/register.html#recruiter" class="fm-btn fm-btn-primary">Đăng tuyển</a>
             </div>
         </nav>
     </header>
 
-    <section class="container hero-container">
-        <h1>Find your dream jobs</h1>
-        <p>--- From Seed to Success ---</p>
+    <section class="fm-container hero-container">
+        <h1>Tìm công việc mơ ước</h1>
+        <p>--- Từ hạt giống đến thành công ---</p>
 
-        <form class="search-form">
+        <form class="search-form" action="pages/jobs.html" method="get">
             <div class="input-form">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" placeholder="Position, Company,..." name="searchBar">
+                <input type="text" placeholder="Vị trí, công ty,..." name="q" aria-label="Từ khoá">
             </div>
 
-            <div class="input-group">
+            <div class="location-group">
                 <div class="selected-location">
                     <i class="fa-solid fa-location-dot"></i>
-                    <span>Locations</span>
+                    <span>Địa điểm</span>
                     <i class="fa-solid fa-chevron-down"></i>
                 </div>
 
                 <div class="location-dropdown">
                     <label>
-                        <input type="checkbox" value="TP HCM">
-                        TP HCM
+                        <input type="checkbox" name="locations[]" value="1">
+                        TP. Hồ Chí Minh
                     </label>
-
                     <label>
-                        <input type="checkbox" value="Ha Noi">
-                        Ha Noi
+                        <input type="checkbox" name="locations[]" value="2">
+                        Hà Nội
                     </label>
-
                     <label>
-                        <input type="checkbox" value="Da Nang">
-                        Da Nang
+                        <input type="checkbox" name="locations[]" value="3">
+                        Đà Nẵng
                     </label>
-
                     <label>
-                        <input type="checkbox" value="Hai Phong">
-                        Hai Phong
+                        <input type="checkbox" name="locations[]" value="4">
+                        Hải Phòng
                     </label>
                 </div>
             </div>
 
             <div class="click-btn">
                 <i class="fa-solid fa-computer-mouse"></i>
-                <button type="submit" class="btn-search">Explore</button>
+                <button type="submit" class="btn-search">Khám phá</button>
             </div>
         </form>
 
-        <h3>Grow your career with 10,000+ jobs, 500+ companies, and 50,000+ candidates.</h3>
+        <h3>Phát triển sự nghiệp với hơn 10.000 việc làm, 500 công ty và 50.000 ứng viên.</h3>
     </section>
 
-    <main class="container main-content">
-        <!-- Featured Jobs -->
-        <section class="container job-container">
+    <main class="fm-container main-content">
+        <!-- Việc làm nổi bật -->
+        <section class="fm-container job-container">
             <div class="section-title">
                 <i class="fa-solid fa-fire"></i>
-                <h1>Hot jobs</h1>
+                <h1>Việc làm hot</h1>
             </div>
 
             <div class="grid">
-                <a href="#" class="job-detail">
+                <a href="pages/job-detail.html" class="job-detail">
                     <div class="grid-card">
-                        <div class="card-header">
-                            <img src="assets/imgs/logo-techology.png" alt="Company 1" class="company-logo">
+                        <div class="fm-card-header">
+                            <img src="assets/imgs/logo-techology.png" alt="TechVN Technology" class="company-logo">
                             <div class="title">
-                                <h3>Fresher full stack ReactJs</h3>
-                                <p>TechVN technology company</p>
+                                <h3>Fresher Full Stack ReactJS</h3>
+                                <p>TechVN Technology</p>
                             </div>
                         </div>
-                        <div class="card-footer">
-                            <span class="footer-item">1350$ - 1500$</span>
-                            <span class="footer-item">Ho Chi Minh City</span>
+                        <div class="fm-card-footer">
+                            <span class="footer-item">15 - 20 triệu</span>
+                            <span class="footer-item">TP. Hồ Chí Minh</span>
                         </div>
                     </div>
                 </a>
-
-                <a href="#" class="job-detail">
+                <a href="pages/job-detail.html" class="job-detail">
                     <div class="grid-card">
-                        <div class="card-header">
-                            <img src="assets/imgs/logo-techCompany.png" alt="Company 2" class="company-logo">
+                        <div class="fm-card-header">
+                            <img src="assets/imgs/logo-techCompany.png" alt="Global Studio Inc" class="company-logo">
                             <div class="title">
                                 <h3>UI/UX Designer</h3>
                                 <p>Global Studio Inc</p>
                             </div>
                         </div>
-                        <div class="card-footer">
-                            <div class="footer-item">1000$ - 1250$</div>
-                            <span class="footer-item">Nationwide (Remote)</span>
+                        <div class="fm-card-footer">
+                            <span class="footer-item">20 - 28 triệu</span>
+                            <span class="footer-item">Toàn quốc (Remote)</span>
                         </div>
                     </div>
                 </a>
-
-                <a href="#" class="job-detail">
+                <a href="pages/job-detail.html" class="job-detail">
                     <div class="grid-card">
-                        <div class="card-header">
-                            <img src="assets/imgs/logo-realEstate.png" alt="Company 3" class="company-logo">
+                        <div class="fm-card-header">
+                            <img src="assets/imgs/logo-realEstate.png" alt="Vina Real Estate Group" class="company-logo">
                             <div class="title">
-                                <h3>Markerting specialist</h3>
+                                <h3>Chuyên viên Marketing</h3>
                                 <p>Vina Real Estate Group</p>
                             </div>
                         </div>
-                        <div class="card-footer">
-                            <div class="footer-item">Negotiable salary</div>
-                            <span class="footer-item">Ha Noi</span>
+                        <div class="fm-card-footer">
+                            <span class="footer-item">Thoả thuận</span>
+                            <span class="footer-item">Hà Nội</span>
                         </div>
                     </div>
                 </a>
-
-                <a href="#" class="job-detail">
+                <a href="pages/job-detail.html" class="job-detail">
                     <div class="grid-card">
-                        <div class="card-header">
-                            <img src="assets/imgs/logo-constructionGroup.png" alt="Company 4" class="company-logo">
+                        <div class="fm-card-header">
+                            <img src="assets/imgs/logo-constructionGroup.png" alt="SG Construction Group" class="company-logo">
                             <div class="title">
-                                <h3>Site Engineer</h3>
+                                <h3>Kỹ sư hiện trường</h3>
                                 <p>SG Construction Group</p>
                             </div>
                         </div>
-                        <div class="card-footer">
-                            <div class="footer-item">900$ - 1400$</div>
-                            <span class="footer-item">Da Nang</span>
+                        <div class="fm-card-footer">
+                            <span class="footer-item">18 - 30 triệu</span>
+                            <span class="footer-item">Đà Nẵng</span>
                         </div>
                     </div>
                 </a>
-
-                <a href="#" class="job-detail">
+                <a href="pages/job-detail.html" class="job-detail">
                     <div class="grid-card">
-                        <div class="card-header">
-                            <img src="assets/imgs/logo-hospital.png" alt="Company 5" class="company-logo">
+                        <div class="fm-card-header">
+                            <img src="assets/imgs/logo-hospital.png" alt="City International Hospital" class="company-logo">
                             <div class="title">
-                                <h3>Registered Nurse</h3>
+                                <h3>Điều dưỡng viên</h3>
                                 <p>City International Hospital</p>
                             </div>
                         </div>
-                        <div class="card-footer">
-                            <div class="footer-item">700$ - 1200$</div>
-                            <span class="footer-item">Hue City</span>
+                        <div class="fm-card-footer">
+                            <span class="footer-item">12 - 20 triệu</span>
+                            <span class="footer-item">Huế</span>
                         </div>
                     </div>
                 </a>
-
-                <a href="#" class="job-detail">
+                <a href="pages/job-detail.html" class="job-detail">
                     <div class="grid-card">
-                        <div class="card-header">
-                            <img src="assets/imgs/logo-manufacturing.png" alt="Company 6" class="company-logo">
+                        <div class="fm-card-header">
+                            <img src="assets/imgs/logo-manufacturing.png" alt="ABC Manufacturing" class="company-logo">
                             <div class="title">
-                                <h3>General Accountant</h3>
-                                <p>ABC Manufacturing Co., Ltd</p>
+                                <h3>Kế toán tổng hợp</h3>
+                                <p>ABC Manufacturing</p>
                             </div>
                         </div>
-                        <div class="card-footer">
-                            <div class="footer-item">Negotiable salary</div>
-                            <span class="footer-item">Ho Chi Minh</span>
+                        <div class="fm-card-footer">
+                            <span class="footer-item">Thoả thuận</span>
+                            <span class="footer-item">TP. Hồ Chí Minh</span>
                         </div>
                     </div>
                 </a>
             </div>
         </section>
 
-        <!-- Featured Companies -->
-        <section class="container cpn-container">
+        <!-- Công ty nổi bật -->
+        <section class="fm-container cpn-container">
             <div class="section-title">
                 <i class="fa-solid fa-fire"></i>
-                <h1>Hot company</h1>
+                <h1>Công ty nổi bật</h1>
             </div>
 
             <div class="grid">
-                <a href="#" class="cpn-detail">
+                <a href="pages/company-detail.html" class="cpn-detail">
                     <div class="grid-card">
-                        <div class="card-header">
-                            <img src="assets/imgs/logo-techology.png" alt="Company 1" class="company-logo">
+                        <div class="fm-card-header">
+                            <img src="assets/imgs/logo-techology.png" alt="TechVN Technology" class="company-logo">
                             <div class="title">
-                                <h3>TechVN technology company</h3>
-                                <p>Information Technology</p>
+                                <h3>TechVN Technology</h3>
+                                <p>Công nghệ thông tin</p>
                             </div>
                         </div>
-                        <div class="card-footer">
-                            <div class="footer-item">
-                                <i class="fa-solid fa-briefcase"></i>
-                                <span>+3 jobs</span>
-                            </div>
-                            <span class="footer-item">Ho Chi Minh, Ha Noi</span>
+                        <div class="fm-card-footer">
+                            <span class="footer-item"><i class="fa-solid fa-briefcase"></i> 3 việc làm</span>
+                            <span class="footer-item">TP. HCM, Hà Nội</span>
                         </div>
                     </div>
                 </a>
-
-                <a href="#" class="cpn-detail">
+                <a href="pages/company-detail.html" class="cpn-detail">
                     <div class="grid-card">
-                        <div class="card-header">
-                            <img src="assets/imgs/logo-techCompany.png" alt="Company 2" class="company-logo">
+                        <div class="fm-card-header">
+                            <img src="assets/imgs/logo-techCompany.png" alt="Global Studio Inc" class="company-logo">
                             <div class="title">
                                 <h3>Global Studio Inc</h3>
-                                <p>Information Technology</p>
+                                <p>Công nghệ thông tin</p>
                             </div>
                         </div>
-                        <div class="card-footer">
-                            <div class="footer-item">
-                                <i class="fa-solid fa-briefcase"></i>
-                                <span>+2 jobs</span>
-                            </div>
-                            <span class="footer-item">Nationwide</span>
+                        <div class="fm-card-footer">
+                            <span class="footer-item"><i class="fa-solid fa-briefcase"></i> 2 việc làm</span>
+                            <span class="footer-item">Toàn quốc</span>
                         </div>
                     </div>
                 </a>
-
-                <a href="#" class="cpn-detail">
+                <a href="pages/company-detail.html" class="cpn-detail">
                     <div class="grid-card">
-                        <div class="card-header">
-                            <img src="assets/imgs/logo-realEstate.png" alt="Company 3" class="company-logo">
+                        <div class="fm-card-header">
+                            <img src="assets/imgs/logo-realEstate.png" alt="Vina Real Estate Group" class="company-logo">
                             <div class="title">
                                 <h3>Vina Real Estate Group</h3>
-                                <p>Real Estate</p>
+                                <p>Bất động sản</p>
                             </div>
                         </div>
-                        <div class="card-footer">
-                            <div class="footer-item">
-                                <i class="fa-solid fa-briefcase"></i>
-                                <span>+5 Jobs..</span>
-                            </div>
-                            <span class="footer-item">Ho Chi Minh, Ha Noi</span>
+                        <div class="fm-card-footer">
+                            <span class="footer-item"><i class="fa-solid fa-briefcase"></i> 5 việc làm</span>
+                            <span class="footer-item">TP. HCM, Hà Nội</span>
                         </div>
                     </div>
                 </a>
-
-                <a href="#" class="cpn-detail">
+                <a href="pages/company-detail.html" class="cpn-detail">
                     <div class="grid-card">
-                        <div class="card-header">
-                            <img src="assets/imgs/logo-constructionGroup.png" alt="Company 4" class="company-logo">
+                        <div class="fm-card-header">
+                            <img src="assets/imgs/logo-constructionGroup.png" alt="SG Construction Group" class="company-logo">
                             <div class="title">
                                 <h3>SG Construction Group</h3>
-                                <p>Construction</p>
+                                <p>Xây dựng</p>
                             </div>
                         </div>
-                        <div class="card-footer">
-                            <div class="footer-item">
-                                <i class="fa-solid fa-briefcase"></i>
-                                <span>+4 jobs</span>
-                            </div>
-                            <span class="footer-item">Da Nang</span>
+                        <div class="fm-card-footer">
+                            <span class="footer-item"><i class="fa-solid fa-briefcase"></i> 4 việc làm</span>
+                            <span class="footer-item">Đà Nẵng</span>
                         </div>
                     </div>
                 </a>
-
-                <a href="#" class="cpn-detail">
+                <a href="pages/company-detail.html" class="cpn-detail">
                     <div class="grid-card">
-                        <div class="card-header">
-                            <img src="assets/imgs/logo-hospital.png" alt="Company 5" class="company-logo">
+                        <div class="fm-card-header">
+                            <img src="assets/imgs/logo-hospital.png" alt="City International Hospital" class="company-logo">
                             <div class="title">
                                 <h3>City International Hospital</h3>
-                                <p>Healthcare</p>
+                                <p>Y tế</p>
                             </div>
                         </div>
-                        <div class="card-footer">
-                            <div class="footer-item">
-                                <i class="fa-solid fa-briefcase"></i>
-                                <span>+6 jobs..</span>
-                            </div>
-                            <span class="footer-item">Hue, Ho Chi Minh</span>
+                        <div class="fm-card-footer">
+                            <span class="footer-item"><i class="fa-solid fa-briefcase"></i> 6 việc làm</span>
+                            <span class="footer-item">Huế, TP. HCM</span>
                         </div>
                     </div>
                 </a>
-
-                <a href="#" class="cpn-detail">
+                <a href="pages/company-detail.html" class="cpn-detail">
                     <div class="grid-card">
-                        <div class="card-header">
-                            <img src="assets/imgs/logo-manufacturing.png" alt="Company 6" class="company-logo">
+                        <div class="fm-card-header">
+                            <img src="assets/imgs/logo-manufacturing.png" alt="ABC Manufacturing" class="company-logo">
                             <div class="title">
-                                <h3>ABC Manufacturing Co., Ltd</h3>
-                                <p>Engineer</p>
+                                <h3>ABC Manufacturing</h3>
+                                <p>Sản xuất</p>
                             </div>
                         </div>
-                        <div class="card-footer">
-                            <div class="footer-item">
-                                <i class="fa-solid fa-briefcase"></i>
-                                <span>+5 jobs..</span>
-                            </div>
-                            <span class="footer-item">Ho Chi Minh, Ha Noi,...</span>
+                        <div class="fm-card-footer">
+                            <span class="footer-item"><i class="fa-solid fa-briefcase"></i> 5 việc làm</span>
+                            <span class="footer-item">TP. HCM, Hà Nội</span>
                         </div>
                     </div>
                 </a>
             </div>
         </section>
 
-        <section class="container static">
+        <section class="fm-container static">
             <h2>Thị trường việc làm hôm nay</h2>
 
             <div class="market-content">
@@ -332,68 +304,63 @@
 
                 <div class="chart-row">
                     <div class="chart-card">
-                        <div class="chart-card">
-                            <canvas id="jobGrowth"></canvas>
-                        </div>
+                        <canvas data-chart='{&quot;type&quot;: &quot;line&quot;, &quot;data&quot;: {&quot;labels&quot;: [&quot;03/10&quot;, &quot;09/10&quot;, &quot;15/10&quot;, &quot;21/10&quot;, &quot;27/10&quot;, &quot;02/11&quot;], &quot;datasets&quot;: [{&quot;label&quot;: &quot;Việc làm đang tuyển&quot;, &quot;data&quot;: [48000, 46000, 47000, 43500, 44800, 42000], &quot;borderColor&quot;: &quot;#00ff66&quot;, &quot;backgroundColor&quot;: &quot;#00ff66&quot;, &quot;tension&quot;: 0.4}]}, &quot;options&quot;: {&quot;maintainAspectRatio&quot;: false}}'></canvas>
                     </div>
-
                     <div class="chart-card">
-                        <div class="chart-card">
-                            <canvas id="jobDemand"></canvas>
-                        </div>
+                        <canvas data-chart='{&quot;type&quot;: &quot;bar&quot;, &quot;data&quot;: {&quot;labels&quot;: [&quot;Kinh doanh&quot;, &quot;Hành chính&quot;, &quot;CSKH&quot;, &quot;Marketing&quot;, &quot;Tư vấn&quot;], &quot;datasets&quot;: [{&quot;label&quot;: &quot;Nhu cầu tuyển dụng theo ngành&quot;, &quot;data&quot;: [10800, 7000, 5900, 5700, 5100], &quot;backgroundColor&quot;: [&quot;#00ff66&quot;, &quot;#3399ff&quot;, &quot;#ff9900&quot;, &quot;#00ffff&quot;, &quot;#66cc33&quot;]}]}, &quot;options&quot;: {&quot;maintainAspectRatio&quot;: false}}'></canvas>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="container footer">
+    <footer class="fm-container footer" id="contact">
         <div class="footer-top">
             <div class="footer-brand">
                 <h2>ForestMap</h2>
-                <p>
-                    Find the best opportunities and connect with top employers
-                    worldwide.
-                </p>
+                <p>Kết nối ứng viên với những nhà tuyển dụng hàng đầu. Từ hạt giống đến thành công.</p>
             </div>
             <div class="footer-links">
-                <h3>Quick Links</h3>
+                <h3>Liên kết nhanh</h3>
                 <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">Jobs</a></li>
-                    <li><a href="#">Companies</a></li>
-                    <li><a href="#">About Us</a></li>
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="pages/jobs.html">Việc làm</a></li>
+                    <li><a href="pages/companies.html">Công ty</a></li>
+                    <li><a href="pages/register.html#recruiter">Đăng tuyển</a></li>
                 </ul>
             </div>
             <div class="footer-links">
-                <h3>Categories</h3>
+                <h3>Ngành nghề</h3>
                 <ul>
-                    <li><a href="#">Information Technology</a></li>
-                    <li><a href="#">Marketing</a></li>
-                    <li><a href="#">Finance</a></li>
-                    <li><a href="#">Healthcare</a></li>
+                    <li><a href="pages/jobs.html?category=it">Công nghệ thông tin</a></li>
+                    <li><a href="pages/jobs.html?category=marketing">Marketing</a></li>
+                    <li><a href="pages/jobs.html?category=finance">Tài chính - Kế toán</a></li>
+                    <li><a href="pages/jobs.html?category=health">Y tế</a></li>
                 </ul>
             </div>
             <div class="footer-contact">
-                <h3>Contact</h3>
+                <h3>Liên hệ</h3>
                 <p><i class="fa-solid fa-phone"></i> +84 123 456 789</p>
-                <p><i class="fa-solid fa-envelope"></i> contact@jobhub.com</p>
-                <p><i class="fa-solid fa-location-dot"></i> Ho Chi Minh City</p>
+                <p><i class="fa-solid fa-envelope"></i> contact@forestmap.com</p>
+                <p><i class="fa-solid fa-location-dot"></i> TP. Hồ Chí Minh</p>
             </div>
         </div>
 
         <div class="footer-social">
-            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="#"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
         </div>
 
         <div class="footer-bottom">
-            <p>© 2026 ForestMap. All rights reserved.</p>
+            <p>© 2026 ForestMap. Bảo lưu mọi quyền.</p>
         </div>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>

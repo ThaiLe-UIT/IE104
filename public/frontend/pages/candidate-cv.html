@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo CV - ForestMap</title>
+    <link rel="icon" href="../assets/imgs/logo-forestMap.png" type="image/png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+    <div data-include="partials/header-candidate.html"></div>
+
+    <main class="fm-container fm-page">
+<div class="row g-4">
+            <div class="col-lg-3">
+                <div data-include="partials/sidebar-candidate.html"></div>
+            </div>
+            <div class="col-lg-9">
+                <form action="candidate-cv-view.html" method="get">
+                    <section class="fm-panel">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <h1 class="fm-page-title mb-0">CV của tôi</h1>
+                            <a href="candidate-cv-view.html" class="btn btn-outline-success"><i class="fa-solid fa-eye"></i> Xem CV</a>
+                        </div>
+                        <p class="fm-meta mt-1">CV này được gửi kèm mỗi khi bạn ứng tuyển.</p>
+
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-8">
+                                <label for="title" class="form-label">Vị trí mong muốn</label>
+                                <input type="text" id="title" name="title" class="form-control" value="Lập trình viên Web" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="category" class="form-label">Ngành nghề</label>
+                                <select id="category" name="category_id" class="form-select">
+                                    <option selected>Công nghệ thông tin</option>
+                                    <option>Marketing</option>
+                                    <option>Tài chính - Kế toán</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="objective" class="form-label">Mục tiêu nghề nghiệp</label>
+                                <textarea id="objective" name="objective" class="form-control" rows="3">Mong muốn trở thành Full Stack Developer, đóng góp vào các sản phẩm web có nhiều người dùng.</textarea>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="fm-panel">
+                        <h2>Kỹ năng</h2>
+                        <div>
+                        <input type="checkbox" class="btn-check" name="skills[]" value="1" id="skill1" autocomplete="off" checked>
+                        <label class="btn btn-sm btn-outline-success rounded-pill mb-2" for="skill1">HTML/CSS</label>
+                        <input type="checkbox" class="btn-check" name="skills[]" value="2" id="skill2" autocomplete="off" checked>
+                        <label class="btn btn-sm btn-outline-success rounded-pill mb-2" for="skill2">JavaScript</label>
+                        <input type="checkbox" class="btn-check" name="skills[]" value="3" id="skill3" autocomplete="off">
+                        <label class="btn btn-sm btn-outline-success rounded-pill mb-2" for="skill3">jQuery</label>
+                        <input type="checkbox" class="btn-check" name="skills[]" value="4" id="skill4" autocomplete="off" checked>
+                        <label class="btn btn-sm btn-outline-success rounded-pill mb-2" for="skill4">ReactJS</label>
+                        <input type="checkbox" class="btn-check" name="skills[]" value="5" id="skill5" autocomplete="off" checked>
+                        <label class="btn btn-sm btn-outline-success rounded-pill mb-2" for="skill5">PHP</label>
+                        <input type="checkbox" class="btn-check" name="skills[]" value="6" id="skill6" autocomplete="off" checked>
+                        <label class="btn btn-sm btn-outline-success rounded-pill mb-2" for="skill6">Laravel</label>
+                        <input type="checkbox" class="btn-check" name="skills[]" value="7" id="skill7" autocomplete="off" checked>
+                        <label class="btn btn-sm btn-outline-success rounded-pill mb-2" for="skill7">MySQL</label>
+                        <input type="checkbox" class="btn-check" name="skills[]" value="8" id="skill8" autocomplete="off" checked>
+                        <label class="btn btn-sm btn-outline-success rounded-pill mb-2" for="skill8">Git</label>
+                        <input type="checkbox" class="btn-check" name="skills[]" value="9" id="skill9" autocomplete="off">
+                        <label class="btn btn-sm btn-outline-success rounded-pill mb-2" for="skill9">Figma</label>
+                        <input type="checkbox" class="btn-check" name="skills[]" value="10" id="skill10" autocomplete="off">
+                        <label class="btn btn-sm btn-outline-success rounded-pill mb-2" for="skill10">Tiếng Anh</label>
+                        <input type="checkbox" class="btn-check" name="skills[]" value="11" id="skill11" autocomplete="off">
+                        <label class="btn btn-sm btn-outline-success rounded-pill mb-2" for="skill11">Excel</label>
+                        <input type="checkbox" class="btn-check" name="skills[]" value="12" id="skill12" autocomplete="off">
+                        <label class="btn btn-sm btn-outline-success rounded-pill mb-2" for="skill12">Giao tiếp</label>
+                        </div>
+                    </section>
+
+                    <section class="fm-panel">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h2 class="mb-0">Học vấn</h2>
+                            <button type="button" class="btn btn-sm btn-outline-success" data-repeat-add="#educationList"><i class="fa-solid fa-plus"></i> Thêm</button>
+                        </div>
+                        <div id="educationList" data-template="#educationTemplate">
+                        <div class="fm-repeat-item">
+                            <button type="button" class="btn btn-sm btn-outline-danger fm-remove" aria-label="Xoá"><i class="fa-solid fa-xmark"></i></button>
+                            <div class="row g-2">
+                                <div class="col-md-6"><input class="form-control" name="educations[0][school]" placeholder="Trường" value="Trường ĐH Công nghệ Thông tin - ĐHQG TP.HCM"></div>
+                                <div class="col-md-6"><input class="form-control" name="educations[0][major]" placeholder="Chuyên ngành" value="Hệ thống thông tin"></div>
+                                <div class="col-md-6"><input class="form-control" name="educations[0][start]" placeholder="Từ (VD: 2022)" value="2022"></div>
+                                <div class="col-md-6"><input class="form-control" name="educations[0][end]" placeholder="Đến (VD: 2026)" value="2026"></div>
+                            </div>
+                        </div>
+                        </div>
+                    </section>
+
+                    <section class="fm-panel">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h2 class="mb-0">Kinh nghiệm / Dự án</h2>
+                            <button type="button" class="btn btn-sm btn-outline-success" data-repeat-add="#experienceList"><i class="fa-solid fa-plus"></i> Thêm</button>
+                        </div>
+                        <div id="experienceList" data-template="#experienceTemplate">
+                        <div class="fm-repeat-item">
+                            <button type="button" class="btn btn-sm btn-outline-danger fm-remove" aria-label="Xoá"><i class="fa-solid fa-xmark"></i></button>
+                            <div class="row g-2">
+                                <div class="col-md-6"><input class="form-control" name="experiences[0][company]" placeholder="Công ty / Dự án" value="TechVN Technology"></div>
+                                <div class="col-md-6"><input class="form-control" name="experiences[0][position]" placeholder="Vị trí" value="Thực tập sinh Frontend"></div>
+                                <div class="col-md-6"><input class="form-control" name="experiences[0][start]" placeholder="Từ (VD: 06/2025)" value="06/2025"></div>
+                                <div class="col-md-6"><input class="form-control" name="experiences[0][end]" placeholder="Đến (VD: Hiện tại)" value="09/2025"></div>
+                                <div class="col-12"><textarea class="form-control" name="experiences[0][description]" rows="2" placeholder="Mô tả công việc, thành tích">Xây dựng trang quản trị bằng ReactJS, viết API với Laravel.</textarea></div>
+                            </div>
+                        </div>
+                        </div>
+                    </section>
+
+                    <div class="d-flex gap-2 mb-4">
+                        <button type="submit" class="btn btn-success btn-lg">Lưu CV</button>
+                    </div>
+                </form>
+
+                <template id="educationTemplate">
+                        <div class="fm-repeat-item">
+                            <button type="button" class="btn btn-sm btn-outline-danger fm-remove" aria-label="Xoá"><i class="fa-solid fa-xmark"></i></button>
+                            <div class="row g-2">
+                                <div class="col-md-6"><input class="form-control" name="educations[__INDEX__][school]" placeholder="Trường" value=""></div>
+                                <div class="col-md-6"><input class="form-control" name="educations[__INDEX__][major]" placeholder="Chuyên ngành" value=""></div>
+                                <div class="col-md-6"><input class="form-control" name="educations[__INDEX__][start]" placeholder="Từ (VD: 2022)" value=""></div>
+                                <div class="col-md-6"><input class="form-control" name="educations[__INDEX__][end]" placeholder="Đến (VD: 2026)" value=""></div>
+                            </div>
+                        </div>
+                </template>
+                <template id="experienceTemplate">
+                        <div class="fm-repeat-item">
+                            <button type="button" class="btn btn-sm btn-outline-danger fm-remove" aria-label="Xoá"><i class="fa-solid fa-xmark"></i></button>
+                            <div class="row g-2">
+                                <div class="col-md-6"><input class="form-control" name="experiences[__INDEX__][company]" placeholder="Công ty / Dự án" value=""></div>
+                                <div class="col-md-6"><input class="form-control" name="experiences[__INDEX__][position]" placeholder="Vị trí" value=""></div>
+                                <div class="col-md-6"><input class="form-control" name="experiences[__INDEX__][start]" placeholder="Từ (VD: 06/2025)" value=""></div>
+                                <div class="col-md-6"><input class="form-control" name="experiences[__INDEX__][end]" placeholder="Đến (VD: Hiện tại)" value=""></div>
+                                <div class="col-12"><textarea class="form-control" name="experiences[__INDEX__][description]" rows="2" placeholder="Mô tả công việc, thành tích"></textarea></div>
+                            </div>
+                        </div>
+                </template>
+            </div>
+        </div>
+    </main>
+
+    <div data-include="partials/footer.html"></div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+</html>
