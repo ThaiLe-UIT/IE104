@@ -21,11 +21,11 @@ flowchart TB
         direction LR
         subgraph K[Khách]
             direction LR
-            Guest([Khách]) --- G1(Đăng ký - FR01) & G2(Đăng nhập, quên mật khẩu - FR02) & G3(Tìm kiếm, xem việc làm - FR05) & G4(Xem công ty)
+            Guest([Khách]) --- G1(Đăng ký - FR01) & G2(Đăng nhập, quên mật khẩu - FR02) & G3(Tìm kiếm, xem việc làm - FR05) & G4(Xem công ty) & G5(Gửi liên hệ - FR16)
         end
         subgraph U[Ứng viên]
             direction LR
-            Cand([Ứng viên]) --- C1(Quản lý hồ sơ cá nhân - FR03) & C2(Tạo, sửa, in CV - FR04) & C3(Ứng tuyển, theo dõi trạng thái - FR08) & C4(Xem thông báo - FR13)
+            Cand([Ứng viên]) --- C1(Quản lý hồ sơ cá nhân - FR03) & C2(Tạo, sửa, in CV - FR04) & C3(Ứng tuyển, theo dõi trạng thái - FR08) & C4(Xem thông báo - FR13) & C5(Lưu việc làm - FR15)
         end
     end
     subgraph Row2[" "]
@@ -36,7 +36,7 @@ flowchart TB
         end
         subgraph A[Admin]
             direction LR
-            Admin([Admin]) --- A1(Duyệt, khoá công ty - FR10) & A2(Duyệt, từ chối tin - FR10) & A3(Khoá tài khoản - FR10) & A4(Quản lý danh mục - FR10) & A5(Xem dashboard - FR14)
+            Admin([Admin]) --- A1(Duyệt, khoá công ty - FR10) & A2(Duyệt, từ chối tin - FR10) & A3(Khoá tài khoản - FR10) & A4(Quản lý danh mục - FR10) & A5(Xem dashboard - FR14) & A6(Đọc liên hệ - FR16)
         end
     end
     Row1 ~~~ Row2
@@ -188,6 +188,7 @@ erDiagram
     job_posts ||--o{ applications : "nhận"
     job_posts }o--o{ skills : "job_post_skill"
     cvs }o--o{ skills : "cv_skill"
+    users }o--o{ job_posts : "saved_jobs"
 
     users {
         bigint id PK
@@ -259,6 +260,14 @@ erDiagram
         bigint id PK
         string name UK
     }
+    contact_messages {
+        bigint id PK
+        string name
+        string email
+        string subject
+        text message
+        bool is_read
+    }
     notifications {
         uuid id PK
         string notifiable_type
@@ -276,6 +285,7 @@ Ràng buộc quan trọng:
 | `companies.user_id` unique | 1 NTD sở hữu 1 công ty |
 | `cvs.user_id` unique | 1 ứng viên có 1 CV |
 | `applications(job_post_id, user_id)` unique | FR08: không nộp trùng |
+| `saved_jobs(user_id, job_post_id)` khoá chính | FR15: mỗi tin chỉ lưu 1 lần |
 | `job_posts.category_id`, `location_id` restrict on delete | Không xoá được danh mục đang dùng |
 | Các FK còn lại cascade / set null | Xoá dữ liệu cha thì dọn dữ liệu con |
 | Index `job_posts(status, deadline)` | Tăng tốc truy vấn "tin đang hiển thị" |
@@ -312,7 +322,7 @@ sequenceDiagram
 
 | Nhóm route | Middleware | Ghi chú |
 |---|---|---|
-| `/`, `/jobs`, `/companies` | (không) | Chỉ hiển thị dữ liệu "đang hiển thị" |
+| `/`, `/jobs`, `/companies`, `/contact` | (không) | Chỉ hiển thị dữ liệu "đang hiển thị"; gửi liên hệ giới hạn 5 lần/phút |
 | `/login`, `/register`, `/forgot-password` | `guest` | Đã đăng nhập thì chuyển về trang chủ |
 | `/notifications`, `/account/password` | `auth` | |
 | `/candidate/*` | `auth`, `role:candidate` | `EnsureRole` cũng đăng xuất tài khoản bị khoá |
@@ -336,29 +346,32 @@ sequenceDiagram
 | 11 | Xem / in CV | `/candidate/cv` | `pages/candidate-cv-view.html` | FR04 |
 | 12 | Việc đã ứng tuyển | `/candidate/applications` | `pages/candidate-applications.html` | FR08 |
 | 13 | Thông báo | `/notifications` | `pages/notifications.html` | FR13 |
+| 13a | Việc làm đã lưu | `/candidate/saved-jobs` | `pages/candidate-saved-jobs.html` | FR15 |
+| 13b | Liên hệ | `/contact` | `pages/contact.html` | FR16 |
+| 13c | Trang lỗi 404 / 403 / 419 | (tự động) | `pages/404.html` | – |
 | 14 | Bảng điều khiển NTD | `/recruiter` | `pages/recruiter-dashboard.html` | FR14 |
 | 15 | Hồ sơ công ty | `/recruiter/company` | `pages/recruiter-company.html` | FR03 |
 | 16 | Danh sách tin | `/recruiter/jobs` | `pages/recruiter-jobs.html` | FR07 |
 | 17 | Đăng / sửa tin | `/recruiter/jobs/create`, `/recruiter/jobs/{id}/edit` | `pages/recruiter-job-form.html` | FR06, FR07 |
 | 18 | Danh sách ứng viên | `/recruiter/applicants` | `pages/recruiter-applicants.html` | FR09 |
 | 19 | Chi tiết hồ sơ ứng viên | `/recruiter/applicants/{id}` | (modal trong #18) | FR09 |
-| 20 | Admin: Dashboard, Tài khoản, Công ty, Tin, Danh mục | `/admin/*` | Filament | FR10, FR14 |
+| 20 | Admin: Dashboard, Tài khoản, Công ty, Tin, Liên hệ, Danh mục | `/admin/*` | Filament | FR10, FR14, FR16 |
 
 ### 2.6 Cấu trúc thư mục
 
 ```
 app/
 ├── Enums/                 Role, CompanyStatus, JobStatus, ApplicationStatus
-├── Filament/              Resources (Users, Companies, JobPosts, Categories, Locations, Skills), Widgets
+├── Filament/              Resources (Users, Companies, JobPosts, ContactMessages, Categories, Locations, Skills), Widgets
 ├── Http/
-│   ├── Controllers/       Auth, Home, Job, Company, Account, Notification
-│   │   ├── Candidate/     Profile, Cv, Application
+│   ├── Controllers/       Auth, Home, Job, Company, Contact, Account, Notification
+│   │   ├── Candidate/     Profile, Cv, Application, SavedJob
 │   │   └── Recruiter/     Dashboard, Company, JobPost, Applicant
 │   └── Middleware/        EnsureRole
-├── Models/                User, Company, JobPost, Category, Location, Skill, Cv, Application
+├── Models/                User, Company, JobPost, Category, Location, Skill, Cv, Application, ContactMessage
 └── Notifications/         SystemNotification
 database/                  migrations, factories, seeders (dữ liệu demo tiếng Việt)
 public/frontend/           CSS, JS (jQuery), ảnh + bản thiết kế HTML tĩnh
-resources/views/           layouts, partials, auth, jobs, companies, candidate, recruiter, notifications
+resources/views/           layouts, partials, auth, jobs, companies, candidate, recruiter, notifications, errors, contact
 tests/                     Feature (theo FR), Unit
 ```

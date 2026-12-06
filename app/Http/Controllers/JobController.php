@@ -81,6 +81,7 @@ class JobController extends Controller
             'isCandidate' => $isCandidate,
             'hasApplied' => $isCandidate && $user->applications()->where('job_post_id', $jobPost->id)->exists(),
             'hasCv' => $isCandidate && $user->cv()->exists(),
+            'isSaved' => $isCandidate && $user->savedJobs()->whereKey($jobPost->id)->exists(),
         ]);
     }
 }

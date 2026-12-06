@@ -45,8 +45,12 @@ Mật khẩu chung: `password`
 | FR10 | Duyệt/khoá công ty, duyệt tin, khoá tài khoản, danh mục | `app/Filament` |
 | FR13 | Thông báo in-app | `SystemNotification`, `NotificationController` |
 | FR14 | Dashboard NTD và Admin | `Recruiter\DashboardController`, `Filament\Widgets\StatsOverview` |
+| FR15 | Lưu việc làm (AJAX jQuery) | `Candidate\SavedJobController` |
+| FR16 | Liên hệ, Admin đọc tin nhắn | `ContactController`, `Filament/Resources/ContactMessages` |
 
 FR11-FR12 (gợi ý bằng AI) tạm bỏ ở phiên bản này.
+
+Tài liệu SDLC (SRS, phân tích thiết kế, kiểm thử) nằm trong `docs/`, bản Word ở `docs/word/`.
 
 ## Lệnh hay dùng
 

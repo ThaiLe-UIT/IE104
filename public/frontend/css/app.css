@@ -378,3 +378,41 @@
 .footer-item {
     white-space: nowrap;
 }
+
+/* ---------- Lưu việc làm ---------- */
+.fm-saved-item {
+    position: relative;
+    height: 100%;
+}
+
+.fm-saved-item .fm-save-job {
+    position: absolute;
+    right: 3rem;
+    top: .6rem;
+    border-radius: 50%;
+}
+
+.fm-save-job.saved i,
+.fm-save-job .fa-solid.fa-heart {
+    color: #dc3545;
+}
+
+/* ---------- Trang lỗi ---------- */
+.fm-error {
+    max-width: 640px;
+    margin: 2rem auto;
+    text-align: center;
+    padding: 3rem 1.5rem;
+}
+
+.fm-error h1 {
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--primary-color);
+    text-shadow: 0 5px 10px rgba(0, 0, 0, .1);
+}
+
+.fm-error h2 {
+    font-size: 1.4rem;
+    margin: .5rem 0;
+}

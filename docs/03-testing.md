@@ -6,7 +6,7 @@ Tài liệu giai đoạn **Testing & Integration**. Mã FR tham chiếu [SRS](01
 
 | Mục | Nội dung |
 |---|---|
-| Phạm vi | FR01–FR10, FR13, FR14 (FR11–FR12 đã hoãn) |
+| Phạm vi | FR01–FR10, FR13–FR16 (FR11–FR12 đã hoãn) |
 | Mức kiểm thử | Unit test (logic model), Feature test (HTTP request → controller → DB), kiểm thử giao diện thủ công |
 | Công cụ | PHPUnit 12, Laravel testing, Livewire/Filament testing (`TestAction`), Chrome headless để chụp giao diện |
 | Môi trường | Docker (PHP 8.4); test chạy trên SQLite in-memory, mỗi test có DB sạch (`RefreshDatabase`) |
@@ -17,7 +17,7 @@ Tài liệu giai đoạn **Testing & Integration**. Mã FR tham chiếu [SRS](01
 
 ## 2. Test case tự động
 
-Kết quả lần chạy ngày 06/12/2026: **37 passed (149 assertions)**.
+Kết quả lần chạy ngày 07/12/2026: **45 passed (182 assertions)**.
 
 ### FR01 – Đăng ký (`tests/Feature/AuthTest.php`)
 
@@ -81,6 +81,23 @@ Kết quả lần chạy ngày 06/12/2026: **37 passed (149 assertions)**.
 | TC31 | Admin duyệt 1 tin, từ chối 1 tin | Trạng thái đúng; tin được duyệt mở được ở trang công khai | Đạt |
 | TC32 | Admin khoá tài khoản đang đăng nhập | Request kế tiếp bị đăng xuất, chuyển về /login | Đạt |
 
+### FR15 – Lưu việc làm (`tests/Feature/SavedJobTest.php`)
+
+| ID | Kịch bản | Kết quả mong đợi | KQ |
+|---|---|---|---|
+| TC38 | Ứng viên bấm lưu 2 lần (AJAX) | Lần 1 trả `saved: true`, lần 2 trả `saved: false` | Đạt |
+| TC39 | Trang "Việc làm đã lưu" khi một tin đã hết hạn | Chỉ hiện tin còn hiển thị | Đạt |
+| TC40 | Lưu tin chưa duyệt; NTD bấm lưu | 404; 403 | Đạt |
+| TC41 | Chi tiết tin đã lưu | Nút hiện "Đã lưu" | Đạt |
+
+### FR16 – Liên hệ (`tests/Feature/ContactTest.php`)
+
+| ID | Kịch bản | Kết quả mong đợi | KQ |
+|---|---|---|---|
+| TC42 | Khách gửi liên hệ hợp lệ | Lưu tin nhắn "Chưa đọc", báo cảm ơn | Đạt |
+| TC43 | Gửi thiếu thông tin, email sai | Lỗi ở cả 4 trường, không lưu | Đạt |
+| TC44 | Admin đánh dấu đã đọc trong Filament | `is_read = true` | Đạt |
+
 ### Kiểm thử khói giao diện (`tests/Feature/PageRenderTest.php`)
 
 | ID | Kịch bản | Kết quả mong đợi | KQ |
@@ -88,6 +105,7 @@ Kết quả lần chạy ngày 06/12/2026: **37 passed (149 assertions)**.
 | TC33 | Mở mọi trang của khách | 200 | Đạt |
 | TC34 | Mở mọi trang của ứng viên (cả khi chưa có CV) | 200; chưa có CV thì trang xem CV chuyển về form | Đạt |
 | TC35 | Mở mọi trang của NTD | 200 | Đạt |
+| TC45 | URL không tồn tại; NTD vào trang ứng viên | Trang 404 / 403 theo giao diện ForestMap, tiếng Việt | Đạt |
 
 ### Unit (`tests/Unit/JobPostTest.php`)
 
@@ -112,6 +130,9 @@ Chạy với dữ liệu demo (`php artisan migrate:fresh --seed`), tài khoản
 | MT08 | NTD bấm "Đóng tin" | Hộp xác nhận hiện ra trước khi đóng |
 | MT09 | Bấm chuông thông báo, chọn một thông báo | Chuyển tới trang liên quan, số chưa đọc giảm |
 | MT10 | Admin: duyệt công ty "ABC Manufacturing" | Badge menu giảm; NTD đăng nhập thấy thông báo và đăng tin được |
+| MT11 | Ứng viên bấm "Lưu tin" ở chi tiết tin | Nút đổi thành "Đã lưu" ngay, không tải lại trang |
+| MT12 | Trang "Việc làm đã lưu": bấm trái tim | Thẻ tin mờ dần rồi biến mất |
+| MT13 | Gửi liên hệ, đăng nhập Admin | Menu Liên hệ có badge 1, xem được nội dung |
 
 ## 4. Tích hợp
 

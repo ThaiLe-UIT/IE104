@@ -47,6 +47,11 @@
                     <a href="{{ route('login') }}" class="btn btn-success btn-lg"><i class="fa-solid fa-paper-plane"></i> Đăng nhập để ứng tuyển</a>
                 @endguest
                 @if ($isCandidate && $job->isVisible())
+                    <button type="button" @class(['btn btn-outline-danger btn-lg fm-save-job me-2', 'saved' => $isSaved])
+                        data-url="{{ route('candidate.saved-jobs.toggle', $job) }}" aria-label="Lưu việc làm">
+                        <i @class(['fa-heart', 'fa-solid' => $isSaved, 'fa-regular' => ! $isSaved])></i>
+                        <span>{{ $isSaved ? 'Đã lưu' : 'Lưu tin' }}</span>
+                    </button>
                     @if ($hasApplied)
                         <button class="btn btn-outline-success btn-lg" disabled><i class="fa-solid fa-check"></i> Đã ứng tuyển</button>
                     @elseif (! $hasCv)

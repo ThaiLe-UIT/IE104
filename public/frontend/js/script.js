@@ -91,6 +91,31 @@ $(function () {
         if (url) $.post(url, { _token: $('meta[name="csrf-token"]').attr('content') });
     });
 
+    // Lưu / bỏ lưu việc làm bằng AJAX (trang tĩnh không có data-url thì chỉ đổi giao diện)
+    $(document).on('click', '.fm-save-job', function () {
+        const $btn = $(this);
+        const render = function (saved) {
+            $btn.toggleClass('saved', saved);
+            $btn.find('i').toggleClass('fa-solid', saved).toggleClass('fa-regular', !saved);
+            $btn.find('span').text(saved ? 'Đã lưu' : 'Lưu tin');
+        };
+        const url = $btn.data('url');
+
+        if (!url) {
+            render(!$btn.hasClass('saved'));
+            return;
+        }
+
+        $btn.prop('disabled', true);
+        $.post(url, { _token: $('meta[name="csrf-token"]').attr('content') })
+            .done(function (res) {
+                render(res.saved);
+                if (!res.saved && $btn.data('remove')) $btn.closest($btn.data('remove')).fadeOut();
+            })
+            .fail(function () { alert('Không lưu được tin, vui lòng thử lại.'); })
+            .always(function () { $btn.prop('disabled', false); });
+    });
+
     $(document).on('click', '.fm-print', function () {
         window.print();
     });

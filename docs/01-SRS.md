@@ -6,6 +6,7 @@
 |---|---|---|
 | 1.0 | 26/10/2026 | Khảo sát ban đầu, mô tả FR01 |
 | 1.1 | 06/12/2026 | Đặc tả đầy đủ FR01–FR14, hoãn FR11–FR12, cập nhật công nghệ |
+| 1.2 | 07/12/2026 | Thêm FR15 Lưu việc làm, FR16 Liên hệ, trang lỗi tuỳ biến |
 
 ## 1. Giới thiệu
 
@@ -30,6 +31,7 @@ Hệ thống tuyển dụng trực tuyến giúp kết nối nhà tuyển dụng
 | Tìm kiếm, lọc việc làm | Nhiều HR dùng chung một công ty |
 | Nộp hồ sơ, theo dõi trạng thái | Ứng dụng di động |
 | Thông báo in-app, thống kê | |
+| Lưu việc làm yêu thích, form liên hệ | |
 
 ### 1.4 Định nghĩa và từ viết tắt
 
@@ -49,10 +51,10 @@ Hệ thống tuyển dụng trực tuyến giúp kết nối nhà tuyển dụng
 
 | Vai trò | Nhu cầu |
 |---|---|
-| Khách | Xem, tìm kiếm việc làm và công ty |
-| Ứng viên | Tạo CV, tìm việc, nộp hồ sơ, theo dõi trạng thái |
+| Khách | Xem, tìm kiếm việc làm và công ty, gửi liên hệ |
+| Ứng viên | Tạo CV, tìm việc, lưu việc làm, nộp hồ sơ, theo dõi trạng thái |
 | Nhà tuyển dụng | Quản lý hồ sơ công ty, đăng tin, xem và xử lý hồ sơ ứng viên |
-| Admin | Duyệt/khoá doanh nghiệp, duyệt tin, khoá tài khoản, quản lý danh mục, xem thống kê |
+| Admin | Duyệt/khoá doanh nghiệp, duyệt tin, khoá tài khoản, quản lý danh mục, đọc liên hệ, xem thống kê |
 
 ### 2.2 Cộng đồng người dùng
 
@@ -247,6 +249,30 @@ Thông tin đăng ký → Kiểm tra hợp lệ → Email chưa dùng? → Tạo
 - **Admin**: số ứng viên, số công ty (kèm số chờ duyệt), số tin đang hiển thị (kèm số chờ duyệt), số hồ sơ (kèm số hồ sơ 7 ngày gần nhất). Menu có badge đếm công ty và tin chờ duyệt.
 - **Trang chủ**: số việc làm mới trong 24h, số việc đang tuyển, số công ty đang tuyển; biểu đồ tin mới 7 ngày và biểu đồ việc làm theo ngành.
 
+### FR15 – Lưu việc làm
+
+- **Mô tả**: Ứng viên lưu tin quan tâm để xem lại sau.
+- **Người dùng**: Ứng viên.
+- **Đầu vào**: tin tuyển dụng.
+- **Xử lý**:
+  1. Ở trang chi tiết tin, bấm nút "Lưu tin". jQuery gửi AJAX, không tải lại trang.
+  2. Tin chưa lưu thì lưu, đã lưu thì bỏ lưu (toggle). Chỉ lưu được tin đang hiển thị.
+  3. Trang "Việc làm đã lưu" liệt kê các tin đã lưu còn hiển thị, mới lưu nhất trước. Bấm biểu tượng trái tim để bỏ lưu, thẻ tin tự ẩn đi.
+- **Đầu ra**: trạng thái đã lưu / chưa lưu (JSON `{saved: true|false}`); danh sách việc làm đã lưu.
+- **Kết quả có thể**: lưu thành công; bỏ lưu thành công; tin không còn hiển thị (404); không phải ứng viên (403).
+
+### FR16 – Liên hệ
+
+- **Mô tả**: Người dùng gửi câu hỏi, góp ý cho ban quản trị.
+- **Người dùng**: Khách, ứng viên, NTD (gửi); Admin (đọc).
+- **Đầu vào**: họ tên, email, chủ đề, nội dung (≤ 5000 ký tự). Nếu đã đăng nhập, họ tên và email được điền sẵn.
+- **Xử lý**:
+  1. Kiểm tra hợp lệ, giới hạn 5 lần gửi mỗi phút.
+  2. Lưu tin nhắn ở trạng thái "Chưa đọc".
+  3. Admin xem tin nhắn tại `/admin`. Menu có badge đếm tin nhắn chưa đọc. Admin có thể xem chi tiết, đánh dấu đã đọc hoặc xoá.
+- **Đầu ra**: tin nhắn liên hệ.
+- **Kết quả có thể**: gửi thành công; dữ liệu không hợp lệ; gửi quá nhiều lần (429).
+
 ## 4. Yêu cầu giao diện người dùng
 
 - Giữ nhận diện ForestMap: màu chủ đạo xanh lá `#007108`, nền rừng, card bo góc.
@@ -256,6 +282,7 @@ Thông tin đăng ký → Kiểm tra hợp lệ → Email chưa dùng? → Tạo
 - Trạng thái hiển thị bằng badge màu thống nhất: xám = Đã nộp, xanh dương = Đã xem, vàng = Chờ duyệt / Phỏng vấn, xanh lá = Đạt / Đang hiển thị, đỏ = Từ chối / Bị khoá.
 - Thao tác nguy hiểm (đóng tin, khoá) phải hỏi xác nhận.
 - Toàn bộ giao diện người dùng bằng tiếng Việt.
+- Trang lỗi 404 (không tìm thấy), 403 (không có quyền), 419 (hết phiên) dùng giao diện ForestMap, có nút về trang chủ và tìm việc.
 
 ## 5. Yêu cầu hiệu suất
 
@@ -268,8 +295,8 @@ Thông tin đăng ký → Kiểm tra hợp lệ → Email chưa dùng? → Tạo
 
 | Thuộc tính | Yêu cầu |
 |---|---|
-| Bảo mật | Mật khẩu bcrypt; CSRF; escape dữ liệu khi hiển thị (Blade `{{ }}`); phân quyền theo vai trò; kiểm tra quyền sở hữu tài nguyên; giới hạn số lần đăng nhập và gửi email khôi phục; website công ty chỉ nhận http/https |
-| Toàn vẹn dữ liệu | Khoá ngoại; unique (email, 1 công ty/NTD, 1 CV/ứng viên, 1 hồ sơ/tin/ứng viên); transaction khi đăng ký NTD |
+| Bảo mật | Mật khẩu bcrypt; CSRF; escape dữ liệu khi hiển thị (Blade `{{ }}`); phân quyền theo vai trò; kiểm tra quyền sở hữu tài nguyên; giới hạn số lần đăng nhập, gửi email khôi phục và gửi liên hệ; website công ty chỉ nhận http/https |
+| Toàn vẹn dữ liệu | Khoá ngoại; unique (email, 1 công ty/NTD, 1 CV/ứng viên, 1 hồ sơ/tin/ứng viên, 1 lần lưu/tin/ứng viên); transaction khi đăng ký NTD |
 | Khả năng bảo trì | MVC; trạng thái định nghĩa bằng PHP Enum dùng chung cho Blade và Filament; code format bằng Pint |
 | Kiểm thử | Test tự động đặt tên theo mã FR, chạy bằng `php artisan test` |
 | Khả dụng | Responsive; nhãn `aria-label` cho nút chỉ có icon; mọi ô nhập đều có label |

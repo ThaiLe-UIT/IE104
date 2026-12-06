@@ -4,18 +4,21 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Candidate;
 use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Recruiter;
 use Illuminate\Support\Facades\Route;
 
-// Khách (FR05, trang công ty)
+// Khách (FR05, trang công ty, FR16 liên hệ)
 Route::get('/', HomeController::class)->name('home');
 Route::get('/jobs', [JobController::class, 'index'])->name('jobs.index');
 Route::get('/jobs/{jobPost}', [JobController::class, 'show'])->name('jobs.show');
 Route::get('/companies', [CompanyController::class, 'index'])->name('companies.index');
 Route::get('/companies/{company}', [CompanyController::class, 'show'])->name('companies.show');
+Route::get('/contact', [ContactController::class, 'show'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1');
 
 // Đăng ký / đăng nhập / quên mật khẩu (FR01, FR02)
 Route::middleware('guest')->group(function () {
@@ -39,7 +42,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/notifications/{id}', [NotificationController::class, 'read'])->name('notifications.read');
 });
 
-// Ứng viên (FR03, FR04, FR08)
+// Ứng viên (FR03, FR04, FR08, FR15)
 Route::middleware(['auth', 'role:candidate'])->prefix('candidate')->name('candidate.')->group(function () {
     Route::get('/profile', [Candidate\ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [Candidate\ProfileController::class, 'update'])->name('profile.update');
@@ -48,6 +51,8 @@ Route::middleware(['auth', 'role:candidate'])->prefix('candidate')->name('candid
     Route::get('/cv', [Candidate\CvController::class, 'show'])->name('cv.show');
     Route::get('/applications', [Candidate\ApplicationController::class, 'index'])->name('applications.index');
     Route::post('/jobs/{jobPost}/apply', [Candidate\ApplicationController::class, 'store'])->name('applications.store');
+    Route::get('/saved-jobs', [Candidate\SavedJobController::class, 'index'])->name('saved-jobs.index');
+    Route::post('/jobs/{jobPost}/save', [Candidate\SavedJobController::class, 'toggle'])->name('saved-jobs.toggle');
 });
 
 // Nhà tuyển dụng (FR06, FR07, FR09, FR14)

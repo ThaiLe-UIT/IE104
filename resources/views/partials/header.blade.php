@@ -12,7 +12,7 @@
             <li><a href="{{ route('home') }}" @class(['active' => request()->routeIs('home')])>Trang chủ</a></li>
             <li><a href="{{ route('jobs.index') }}" @class(['active' => request()->routeIs('jobs.*')])>Việc làm</a></li>
             <li><a href="{{ route('companies.index') }}" @class(['active' => request()->routeIs('companies.*')])>Công ty</a></li>
-            <li><a href="#contact">Liên hệ</a></li>
+            <li><a href="{{ route('contact') }}" @class(['active' => request()->routeIs('contact')])>Liên hệ</a></li>
         </ul>
 
         @guest
@@ -44,6 +44,7 @@
                             <li><a class="dropdown-item" href="{{ route('candidate.profile.edit') }}"><i class="fa-solid fa-user"></i> Hồ sơ cá nhân</a></li>
                             <li><a class="dropdown-item" href="{{ route('candidate.cv.edit') }}"><i class="fa-solid fa-file-lines"></i> CV của tôi</a></li>
                             <li><a class="dropdown-item" href="{{ route('candidate.applications.index') }}"><i class="fa-solid fa-paper-plane"></i> Việc đã ứng tuyển</a></li>
+                            <li><a class="dropdown-item" href="{{ route('candidate.saved-jobs.index') }}"><i class="fa-solid fa-heart"></i> Việc làm đã lưu</a></li>
                         @elseif ($user->hasRole(\App\Enums\Role::Recruiter))
                             <li><a class="dropdown-item" href="{{ route('recruiter.dashboard') }}"><i class="fa-solid fa-chart-line"></i> Bảng điều khiển</a></li>
                             <li><a class="dropdown-item" href="{{ route('recruiter.company.edit') }}"><i class="fa-solid fa-building"></i> Hồ sơ công ty</a></li>
