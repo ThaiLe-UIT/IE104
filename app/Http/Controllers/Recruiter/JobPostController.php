@@ -9,8 +9,8 @@ use App\Models\JobPost;
 use App\Models\Location;
 use App\Models\Skill;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Arr;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
