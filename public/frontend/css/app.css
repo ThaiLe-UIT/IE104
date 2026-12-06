@@ -352,6 +352,7 @@
 
     .header,
     .footer,
+    .fm-sidebar,
     .no-print {
         display: none !important;
     }
@@ -372,4 +373,8 @@
     .fm-notif-menu {
         width: 280px;
     }
+}
+
+.footer-item {
+    white-space: nowrap;
 }
